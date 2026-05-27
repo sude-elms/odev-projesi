@@ -63,7 +63,6 @@ echo "Toplam dosya: $TOPLAM_SAYI"
 # =============================================================================
 baslik_yaz "ADIM 4: En Büyük Dosya"
 if [ "$TOPLAM_SAYI" -gt 0 ]; then
-    # du hatasını engellemek için yönlendirme eklendi
     EN_BUYUK=$(find "$HEDEF_DIZIN" -maxdepth 1 -type f -exec du -h {} + 2>/dev/null | sort -rh | head -n 1)
     echo "En büyük dosya bilgisi: $EN_BUYUK"
 else
@@ -93,7 +92,7 @@ else
 fi
 
 # =============================================================================
-# 7. Arşivleme (DÜZELTİLEN KISIM)
+# 7. Arşivleme
 # =============================================================================
 baslik_yaz "ADIM 7: PDF Dosyalarını Arşivleme"
 TARIH=$(date +%Y%m%d)
@@ -101,7 +100,6 @@ ARSIV_ADI="pdf_yedek_$TARIH.tar.gz"
 PDF_VAR_MI=$(find "$HEDEF_DIZIN" -maxdepth 1 -type f -iname "*.pdf" | wc -l)
 
 if [ "$PDF_VAR_MI" -gt 0 ]; then
-    # Güvenli ve hatasız tar arşivleme yöntemi
     find "$HEDEF_DIZIN" -maxdepth 1 -type f -iname "*.pdf" -print0 | tar -czf "$RAPOR_YOLU/$ARSIV_ADI" --null -T - 2>/dev/null
     echo "PDF dosyaları arşivlendi: $ARSIV_ADI"
 else
@@ -119,5 +117,4 @@ else
     echo "Arşiv dosyası oluşmadığı için izin ayarı yapılamadı."
 fi
 
-baslik_yaz "ORGANİZASYON TAMAMLANDI" 
-bu kodun çalışıp çalışmadığını söyle bana
+baslik_yaz "ORGANİZASYON TAMAMLANDI"
